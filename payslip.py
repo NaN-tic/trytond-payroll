@@ -150,7 +150,7 @@ class Payslip(ModelSQL, ModelView):
         result = {}
         for name in names:
             result[name] = {}
-        for sub_records in grouped_slice(records):
+        for sub_records in grouped_slice(records, count=1000):
             for record in sub_records:
                 for name in names:
                     result[name][record.id] = [p.id for l in record.lines
@@ -169,7 +169,7 @@ class Payslip(ModelSQL, ModelView):
         result = {}
         for name in names:
             result[name] = {}
-        for sub_records in grouped_slice(records):
+        for sub_records in grouped_slice(records, count=1000):
             for record in sub_records:
                 for name in names:
                     digits = getattr(cls, name).digits
