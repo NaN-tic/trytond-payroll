@@ -515,6 +515,22 @@ class PayslipLine(ModelSQL, ModelView):
         default['supplier_invoice_lines'] = None
         return super(PayslipLine, cls).copy(lines, default=default)
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.type:
+            parts.append(self.type.rec_name)
+        if self.payslip:
+            parts.append(self.payslip.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('type.rec_name', *clause[1:]),
+            ('payslip.rec_name', *clause[1:]),
+            ]
+
 
 class Entitlement(metaclass=PoolMeta):
     __name__ = 'employee.leave.entitlement'
