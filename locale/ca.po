@@ -614,3 +614,31 @@ msgstr "Línies"
 msgctxt "view:payroll.payslip:"
 msgid "Summary"
 msgstr "Resum"
+
+msgctxt "model:payroll.contract,string:"
+msgid "Payroll Contract"
+msgstr "Contracte de l'empleat"
+
+msgctxt "model:payroll.contract.hours_summary,string:"
+msgid "Payroll Contract Hours Summary"
+msgstr "Resum d'hores del contracte de l'empleat"
+
+msgctxt "model:payroll.contract.rule,string:"
+msgid "Payroll Contract Rule"
+msgstr "Regla del contracte de l'empleat"
+
+msgctxt "model:payroll.contract.ruleset,string:"
+msgid "Payroll Contract Ruleset"
+msgstr "Conjunt de regles del contracte de nòmines"
+
+msgctxt "model:payroll.payslip,string:"
+msgid "Payroll Payslip"
+msgstr "Nòmina"
+
+msgctxt "model:payroll.payslip.line,string:"
+msgid "Payroll Payslip Line"
+msgstr "Línia de nòmina"
+
+msgctxt "model:payroll.payslip.line.type,string:"
+msgid "Payroll Payslip Line Type"
+msgstr "Tipus de línia de nòmina"
